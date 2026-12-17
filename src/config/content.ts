@@ -174,7 +174,7 @@ export const steps = [
   {
     index: "05",
     title: "Ship",
-    body: "Released goods hand off to our licensed New York distribution partner, Nabis, or follow another licensed transfer already written into the quote.",
+    body: "Released goods hand off to our licensed New York distribution partners, Nabis and EMCANN, or follow another licensed transfer already written into the quote.",
   },
 ] as const;
 
@@ -382,8 +382,8 @@ export const proofPoints = [
   },
   {
     index: "03",
-    title: "NY OCM & Nabis",
-    body: "Packaging and labeling are checked against the approved spec. Released, tagged goods hand off to our licensed New York distribution partner, Nabis.",
+    title: "NY OCM, Nabis & EMCANN",
+    body: "Packaging and labeling are checked against the approved spec. Released, tagged goods hand off to our licensed New York distribution partners, Nabis and EMCANN.",
   },
 ] as const;
 
@@ -454,7 +454,7 @@ export const faqs = [
   },
   {
     q: "How does distribution work?",
-    a: "Powerbrands is a licensed NY processor, not a distributor. Released goods hand off to our licensed New York distribution partner, Nabis. The quote confirms whether the run hands off to Nabis or follows another licensed transfer the partner already has in place.",
+    a: "Powerbrands is a licensed NY processor, not a distributor. Released goods hand off to our licensed New York distribution partners, Nabis and EMCANN (emcanndist.com). The quote confirms whether the run hands off to Nabis, EMCANN, or follows another licensed transfer the partner already has in place.",
   },
   {
     q: "Can we start with a pilot?",
