@@ -41,27 +41,35 @@ export function Products() {
           Formats from the New York floor.
         </h2>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-          A sample of the lines Powerbrands runs for these partners. Photography
-          is each brand’s official product art, shown here so the format is
-          visible before a spec is written.
+          A sample of the lines Powerbrands runs for these partners. Product images are the unedited packshots listed on licensed New York dispensary menus, shown here so the format is visible before a spec is written.
         </p>
 
         <article className="mt-14 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <ProductPhoto
-              src="/images/products/static-bubble.webp"
-              alt="Static bubble hash infused 1 gram pre-rolls"
-              fit="cover"
-              position="72% center"
-              className="aspect-[2.6/1]"
-            />
-            <ProductPhoto
-              src="/images/products/bodega-shorties-ny.webp"
-              alt="Bodega Boyz Shorties diamond-infused pre-roll jar, New York packaging"
-              className="mt-3 aspect-[4/5]"
-            />
+            <div className="grid grid-cols-2 gap-3">
+              <ProductPhoto
+                src="/images/products/static-ny-highvoltage-preroll.webp"
+                alt="Static High Voltage Mintz infused 1.25 gram pre-roll in its tube"
+                className="aspect-[3/4]"
+              />
+              <ProductPhoto
+                src="/images/products/bodega-ny-shorties-orange-burst.webp"
+                alt="Bodega Boyz Shorties Orange Burst diamond-infused pre-roll jar, New York packaging"
+                className="aspect-[3/4]"
+              />
+              <ProductPhoto
+                src="/images/products/apollo-ny-minis-cherry-pie-5pk.webp"
+                alt="Apollo Cherry Pie 5 pack of 0.5 gram infused mini pre-rolls"
+                className="aspect-[3/4]"
+              />
+              <ProductPhoto
+                src="/images/products/celestial-ny-aries-preroll.webp"
+                alt="Celestial Aries 1 gram pre-roll and carton"
+                className="aspect-[3/4]"
+              />
+            </div>
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Static bubble hash pre-rolls · Bodega Boyz Shorties
+              Static · Bodega Boyz Shorties · Apollo minis · Celestial 1g
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -76,26 +84,37 @@ export function Products() {
 
         <article className="mt-16 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:order-2 lg:col-span-7">
-            <ProductPhoto
-              src="/images/products/cure-still.webp"
-              alt="Cure Injoy 2 gram all-in-one vape cartons"
-              fit="cover"
-              className="aspect-[16/9]"
-            />
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <ProductPhoto
-                src="/images/products/apollo-cherry.webp"
-                alt="Apollo 2 gram live resin all-in-one vape, Cherry Pie"
+                src="/images/products/apollo-ny-aio-peach-ringz-2g.webp"
+                alt="Apollo 2 gram live resin all-in-one vape and carton, Peach Ringz"
                 className="aspect-square"
               />
               <ProductPhoto
-                src="/images/products/bodega-deuces-ny.webp"
-                alt="Bodega Boyz Deuces live resin all-in-one"
+                src="/images/products/apollo-ny-aio-cherry-pie-2g.webp"
+                alt="Apollo 2 gram live resin all-in-one vape and carton, Cherry Pie"
                 className="aspect-square"
               />
             </div>
+            <div className="mt-3 grid grid-cols-3 gap-3">
+              <ProductPhoto
+                src="/images/products/bodega-ny-deuces-v2-aio.webp"
+                alt="Bodega Boyz Deuces V2 dual-chamber live resin all-in-one"
+                className="aspect-[3/4]"
+              />
+              <ProductPhoto
+                src="/images/products/cure-injoy-ny-aio-rainbow-breeze-2g.webp"
+                alt="Cure Injoy 2 gram all-in-one vape and carton, Rainbow Breeze"
+                className="aspect-[3/4]"
+              />
+              <ProductPhoto
+                src="/images/products/muha-ny-temptation-aio-2g.webp"
+                alt="Muha Meds Temptation distillate all-in-one and carton"
+                className="aspect-[3/4]"
+              />
+            </div>
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Cure Injoy 2G · Apollo 2G live resin AIO · Bodega Boyz Deuces
+              Apollo 2G live resin AIO · Bodega Boyz Deuces · Cure Injoy 2G · Muha Meds AIO
             </p>
           </div>
           <div className="lg:order-1 lg:col-span-5">
@@ -111,10 +130,10 @@ export function Products() {
         <article className="mt-16 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ProductPhoto
-              src="/images/products/muha-cart-ny.webp"
-              alt="Muha Meds distillate 510 cartridge and box"
-              className="aspect-[4/5] lg:aspect-[5/4]"
-            />
+                src="/images/products/muha-ny-temptation-510-cart.webp"
+                alt="Muha Meds distillate 510 cartridge and box"
+                className="aspect-square"
+              />
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
               Muha Meds 510 cartridge
             </p>
@@ -131,18 +150,11 @@ export function Products() {
 
         <article className="mt-16 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:order-2 lg:col-span-7">
-            <div className="grid grid-cols-2 gap-3">
-              <ProductPhoto
-                src="/images/products/sticky-smallz-ny.webp"
-                alt="Sticky Smallz 7g flower smalls"
-                className="aspect-[3/4]"
+            <ProductPhoto
+                src="/images/products/sticky-smallz-ny-7g-bag-spacerunts.webp"
+                alt="Sticky Smallz 7g flower bag, Space Runtz"
+                className="aspect-[16/9]"
               />
-              <ProductPhoto
-                src="/images/products/bodega-flower.webp"
-                alt="Bodega Boyz flower"
-                className="aspect-[3/4]"
-              />
-            </div>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="border border-line bg-cream px-4 py-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-ink">
@@ -158,7 +170,7 @@ export function Products() {
               </div>
             </div>
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Muha Meds flower · Bodega Boyz flower
+              Sticky Smallz 7g smalls
             </p>
           </div>
           <div className="lg:order-1 lg:col-span-5">

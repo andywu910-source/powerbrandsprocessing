@@ -58,14 +58,14 @@ export function ProductPhoto({
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className={`relative bg-[#101513] ${className}`}>
+    <div className={`relative border border-line bg-white ${className}`}>
       {failed ? (
         <div className="flex h-full min-h-48 items-center justify-center px-6 text-center">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-ink">
               Photograph
             </p>
-            <p className="mt-2 font-serif text-2xl text-cream">{alt}</p>
+            <p className="mt-2 font-serif text-2xl text-forest">{alt}</p>
           </div>
         </div>
       ) : (
@@ -73,7 +73,7 @@ export function ProductPhoto({
           src={src}
           alt={alt}
           fill
-          sizes="(min-width: 1024px) 560px, 100vw"
+          sizes="(min-width: 1024px) 420px, 100vw"
           className={fit === "cover" ? "object-cover" : "object-contain"}
           style={{ objectPosition: position }}
           onError={() => setFailed(true)}
