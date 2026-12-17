@@ -5,12 +5,12 @@ export function Capabilities() {
     <section id="capabilities" className="bg-cream-deep">
       <div className="mx-auto max-w-[1120px] px-5 py-20 lg:py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-          01 — Capabilities
+          Capabilities
         </p>
         <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h2 className="max-w-[14ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
+          <h1 className="max-w-[14ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
             What the facility runs.
-          </h2>
+          </h1>
           <p className="max-w-md text-sm leading-6 text-muted">
             Three lines. Each one quoted as a spec: format, infusion or oil,
             hardware, the QC checkpoints, and what has to clear before release.
@@ -44,6 +44,19 @@ export function Capabilities() {
               </dl>
             </article>
           ))}
+        </div>
+        <div className="mt-5 grid gap-6 border border-stone bg-paper px-5 py-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.15fr)] lg:items-center lg:px-8">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
+              Packaging &amp; NY OCM
+            </p>
+            <h3 className="mt-2 font-serif text-3xl text-forest">The pack clears with the lot.</h3>
+          </div>
+          <p className="text-sm leading-7 text-muted">
+            Tubes, jars, tins, and mylar — your dieline or a pack we source.
+            Child-resistant where the format requires it. Label review, Metrc
+            tags, and a full panel at ACT Labs and Kaycha before the lot is released.
+          </p>
         </div>
       </div>
     </section>

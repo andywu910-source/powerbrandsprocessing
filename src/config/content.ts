@@ -1,4 +1,6 @@
-import { licenseLine, locationLine } from "./site";
+import { distributors, licenseLine, locationLine } from "./site";
+
+export type TextPart = string | { readonly text: string; readonly href: string };
 
 export type PartnerId = "brand" | "dispensary" | "cultivator";
 
@@ -150,33 +152,51 @@ export const capabilities = [
   },
 ] as const;
 
-export const steps = [
+export const steps: {
+  index: string;
+  title: string;
+  body: readonly TextPart[];
+}[] = [
   {
     index: "01",
-    title: "Spec",
-    body: "Format, infusion, hardware, packaging, and the compliance constraints. The spec states what Powerbrands sources and what you supply — oil, biomass, hardware, dielines.",
+    title: "Onboarding",
+    body: [
+      "License, brand, and formats. The spec states what you supply and what Powerbrands sources — oil, biomass, hardware, dielines — and the compliance constraints that travel with the lot.",
+    ],
   },
   {
     index: "02",
-    title: "Quote",
-    body: "Unit pricing, minimums, and timeline in one brief, split by turnkey white-label or co-packing. Nothing is scheduled until the numbers are agreed.",
+    title: "Formulation / Sourcing",
+    body: [
+      "Turnkey: Powerbrands scopes the formulation and sources the inputs the quote assigns. Tolling: your biomass, oil, or packaging comes in, and the batch record ties the finished goods back to the material you send.",
+    ],
   },
   {
     index: "03",
-    title: "Sample",
-    body: "A pilot is filled to the spec and submitted for a full panel at ACT Labs and Kaycha. Hardware, infusion, and the pack are proved before a production slot opens.",
+    title: "Production",
+    body: [
+      "GMP production under written SOPs. Weight, fill, infusion, and closure are checked on the floor. A pilot is proved before the production slot is released.",
+    ],
   },
   {
     index: "04",
-    title: "Run",
-    body: "GMP production under Kiwa ASI facility standards. SOPs, batch records, packaging and labeling checks, and New York track-and-trace tags.",
+    title: "ACT Labs & Kaycha Testing",
+    body: [
+      "The pilot and the production lot go out for a full panel at ACT Labs and Kaycha. A lot does not leave on a schedule that outruns its lab release.",
+    ],
   },
   {
     index: "05",
-    title: "Ship",
-    body: "Released goods hand off to our licensed New York distribution partners, Nabis and EMCANN, or follow another licensed transfer already written into the quote.",
+    title: "Licensed NY Distribution Handoff",
+    body: [
+      "Released, tagged goods hand off via ",
+      { text: distributors.nabis.name, href: distributors.nabis.href },
+      " and ",
+      { text: distributors.emcann.name, href: distributors.emcann.href },
+      ". Another licensed transfer can be written into the quote when the partner already has one.",
+    ],
   },
-] as const;
+];
 
 export type BrandLink = {
   name: string;
@@ -244,7 +264,8 @@ export const brands: BrandCard[] = [
     href: brandLinks.apollo.href,
     logo: "/images/brands/apollo-logo-white.png",
     surface: "forest",
-    formats: "2G live resin all-in-ones and THCa-infused mini pre-rolls.",
+    formats:
+      "AIO vapes first — 2G live resin all-in-ones — then pre-rolls.",
     wordmark: false,
   },
   {
@@ -291,16 +312,12 @@ export const productLines: {
       "Shorties, singles, and minis. Kief, bubble hash, THCa and diamond, live resin — coated or center-pressed, then proved on a pilot before the slot opens.",
     examples: [
       {
-        label: "Bodega Boyz Shorties, Chopped Cheese, and Loosies",
-        href: brandLinks.bodega.href,
-      },
-      {
         label: "Static kief, bubble hash, and triple-infused pre-rolls",
         href: brandLinks.static.href,
       },
       {
-        label: "Apollo THCa-infused mini pre-rolls",
-        href: brandLinks.apollo.href,
+        label: "Bodega Boyz Shorties, Chopped Cheese, and Loosies",
+        href: brandLinks.bodega.href,
       },
       {
         label: "Muha Meds pre-rolls",
@@ -315,12 +332,12 @@ export const productLines: {
       "1 gram and 2 gram all-in-ones. Live resin and distillate, in hardware matched to the oil, including dual-chamber devices when the spec calls for them.",
     examples: [
       {
-        label: "Bodega Boyz Deuces 1g and 2g live resin AIO",
-        href: brandLinks.bodega.href,
+        label: "Apollo 2G live resin AIO vapes, then mini pre-rolls",
+        href: brandLinks.apollo.href,
       },
       {
-        label: "Apollo 2G live resin AIO",
-        href: brandLinks.apollo.href,
+        label: "Bodega Boyz Deuces 1g and 2g live resin AIO",
+        href: brandLinks.bodega.href,
       },
       {
         label: "Cure Injoy 2G AIO",
@@ -369,23 +386,37 @@ export const productLines: {
   },
 ];
 
-export const proofPoints = [
+export const proofPoints: {
+  index: string;
+  title: string;
+  body: readonly TextPart[];
+}[] = [
   {
     index: "01",
-    title: "Kiwa ASI GMP",
-    body: "Facility standards, written SOPs, and a batch record on every lot. The run is traceable from the spec through release.",
+    title: "GMP SOPs",
+    body: [
+      "Kiwa ASI facility standards, written SOPs, and a batch record on every lot. The run is traceable from the spec through release.",
+    ],
   },
   {
     index: "02",
     title: "ACT Labs & Kaycha",
-    body: "Full-panel testing on the pilot and on the production lot. A lot does not leave on a schedule that outruns its lab release.",
+    body: [
+      "Full-panel testing on the pilot and on the production lot. A lot does not leave on a schedule that outruns its lab release.",
+    ],
   },
   {
     index: "03",
-    title: "NY OCM, Nabis & EMCANN",
-    body: "Packaging and labeling are checked against the approved spec. Released, tagged goods hand off to our licensed New York distribution partners, Nabis and EMCANN.",
+    title: "NY OCM & Metrc",
+    body: [
+      `${licenseLine()}. Packaging and labeling are checked against the approved spec, and lots are tagged in Metrc before release. The handoff is to `,
+      { text: distributors.nabis.name, href: distributors.nabis.href },
+      " and ",
+      { text: distributors.emcann.name, href: distributors.emcann.href },
+      ".",
+    ],
   },
-] as const;
+];
 
 export const categories = [
   "Pre-Rolls",
@@ -431,36 +462,54 @@ export const hardwareStates = [
   "Hardware and packaging are both ready to toll",
 ] as const;
 
-export const faqs = [
+export const faqs: { q: string; a: readonly TextPart[] }[] = [
+  {
+    q: "Are you a licensed New York processor?",
+    a: [
+      `${licenseLine()}. Powerbrands is a licensed NY processor. The facility is in ${locationLine()}. Packaging and labeling are checked against the approved spec, and lots are tagged in Metrc before release. We do not ship a lot that has not cleared its required panel.`,
+    ],
+  },
   {
     q: "What are your minimums?",
-    a: "Minimums are set on the quote, by format and hardware. A pilot is the usual first step — a short fill, a full panel, then a production slot. Send the volume you have in mind and we will price that run, including where a smaller first order is practical.",
+    a: [
+      "Minimums are set on the quote, by format and hardware. A pilot is the usual first step — a short fill, a full panel, then a production slot. Send the volume you have in mind and we will price that run, including where a smaller first order is practical.",
+    ],
   },
   {
     q: "How long does a run take?",
-    a: "The sample comes before the production clock. After the spec is locked, the pilot is filled and sent for a full panel. The production slot opens once that sample and the packaging are approved. Hardware lead time is usually the long pole — partner-supplied hardware and turnkey sourcing are quoted separately.",
+    a: [
+      "The sample comes before the production clock. After the spec is locked, the pilot is filled and sent for a full panel at ACT Labs and Kaycha. The production slot opens once that sample and the packaging are approved. Hardware lead time is usually the long pole — partner-supplied hardware and turnkey sourcing are quoted separately.",
+    ],
   },
   {
     q: "What is the difference between turnkey and tolling?",
-    a: "Turnkey white-label: Powerbrands scopes the formulation and sources hardware, packaging, and inputs as the quote assigns, and delivers finished goods under your brand. Co-packing / tolling: you supply the biomass, oil, or packaging, and we manufacture, fill, label, and prepare the batch for release. The quote states which inputs sit on which side.",
-  },
-  {
-    q: "Are you set up for New York adult-use?",
-    a: `${licenseLine()}. The facility is in ${locationLine()}. Packaging and labeling are checked against the approved spec, and lots are tagged for New York track-and-trace before release. We do not ship a lot that has not cleared its required panel.`,
+    a: [
+      "Turnkey white-label: Powerbrands scopes the formulation and sources hardware, packaging, and inputs as the quote assigns, and delivers finished goods under your brand. Co-packing / tolling: you supply the biomass, oil, or packaging, and we manufacture, fill, label, and prepare the batch for release. The quote states which inputs sit on which side.",
+    ],
   },
   {
     q: "Who tests the product?",
-    a: "Finished lots are full-panel tested by ACT Labs and Kaycha. The pilot sample is tested before the production run is released. Certificates of analysis travel with the lot. They are not hosted or searched on this site.",
+    a: [
+      "Finished lots are full-panel tested by ACT Labs and Kaycha. The pilot sample is tested before the production run is released. Certificates of analysis travel with the lot. They are not hosted or searched on this site.",
+    ],
   },
   {
     q: "How does distribution work?",
-    a: "Powerbrands is a licensed NY processor, not a distributor. Released goods hand off to our licensed New York distribution partners, Nabis and EMCANN (emcanndist.com). The quote confirms whether the run hands off to Nabis, EMCANN, or follows another licensed transfer the partner already has in place.",
+    a: [
+      "Powerbrands is a licensed NY processor. Released goods hand off to our licensed New York distribution partners, ",
+      { text: distributors.nabis.name, href: distributors.nabis.href },
+      " and ",
+      { text: distributors.emcann.name, href: distributors.emcann.href },
+      ". The quote confirms whether the run hands off to Nabis, EMCANN, or follows another licensed transfer the partner already has in place.",
+    ],
   },
   {
     q: "Can we start with a pilot?",
-    a: "Yes. The sample stage is a short pilot: your spec, a small fill, and a lab panel. It is how packaging, hardware, and infusion are proved before a full run is scheduled.",
+    a: [
+      "Yes. The sample stage is a short pilot: your spec, a small fill, and a lab panel. It is how packaging, hardware, and infusion are proved before a full run is scheduled.",
+    ],
   },
-] as const;
+];
 
 export const acceptExtensions = ["pdf", "ai", "eps", "png", "zip"] as const;
 

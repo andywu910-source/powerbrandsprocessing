@@ -35,7 +35,7 @@ export function Products() {
     <section id="products" className="border-t border-line bg-paper">
       <div className="mx-auto max-w-[1120px] px-5 py-20 lg:py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-          04 — Products we make
+          Product gallery
         </p>
         <h2 className="mt-4 max-w-[16ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
           Formats from the New York floor.
@@ -49,19 +49,19 @@ export function Products() {
         <article className="mt-14 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ProductPhoto
-              src="/images/products/bodega-shorties-ny.webp"
-              alt="Bodega Boyz Shorties diamond-infused pre-roll jar, New York packaging"
-              className="aspect-[4/5]"
-            />
-            <ProductPhoto
               src="/images/products/static-bubble.webp"
               alt="Static bubble hash infused 1 gram pre-rolls"
               fit="cover"
               position="72% center"
-              className="mt-3 aspect-[2.6/1]"
+              className="aspect-[2.6/1]"
+            />
+            <ProductPhoto
+              src="/images/products/bodega-shorties-ny.webp"
+              alt="Bodega Boyz Shorties diamond-infused pre-roll jar, New York packaging"
+              className="mt-3 aspect-[4/5]"
             />
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Bodega Boyz Shorties · Static bubble hash pre-rolls
+              Static bubble hash pre-rolls · Bodega Boyz Shorties
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -84,18 +84,18 @@ export function Products() {
             />
             <div className="mt-3 grid grid-cols-2 gap-3">
               <ProductPhoto
+                src="/images/products/apollo-cherry.webp"
+                alt="Apollo 2 gram live resin all-in-one vape, Cherry Pie"
+                className="aspect-square"
+              />
+              <ProductPhoto
                 src="/images/products/bodega-deuces-ny.webp"
                 alt="Bodega Boyz Deuces live resin all-in-one"
                 className="aspect-square"
               />
-              <ProductPhoto
-                src="/images/products/apollo-cherry.webp"
-                alt="Apollo 2 gram all-in-one device"
-                className="aspect-square"
-              />
             </div>
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Cure Injoy 2G · Bodega Boyz Deuces · Apollo AIO
+              Cure Injoy 2G · Apollo 2G live resin AIO · Bodega Boyz Deuces
             </p>
           </div>
           <div className="lg:order-1 lg:col-span-5">

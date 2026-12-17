@@ -4,15 +4,15 @@ import { publishedLocationLine } from "@/config/address.server";
 import { licenseLine, quoteHref } from "@/config/site";
 
 const supporting = [
+  "Licensed NY Processor",
+  "ACT Labs & Kaycha Tested",
   publishedLocationLine(),
   "GMP Certified via Kiwa ASI",
-  "ACT Labs & Kaycha Tested",
-  "Licensed NY Processor",
 ];
 
 export function Hero() {
   return (
-    <section id="top" className="border-b border-line">
+    <section className="border-b border-line">
       <div className="mx-auto grid max-w-[1120px] items-end gap-10 px-5 pb-14 pt-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.7fr)] lg:pb-16 lg:pt-16">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
@@ -32,25 +32,25 @@ export function Hero() {
               href={quoteHref}
               className="inline-flex items-center justify-center bg-forest px-5 py-3.5 text-sm font-medium tracking-wide text-cream transition hover:bg-forest-deep"
             >
-              Build a Run Quote
+              Request a Quote
             </Link>
             <Link
-              href="/#capabilities"
+              href="/capabilities"
               className="inline-flex items-center justify-center border border-forest px-5 py-3.5 text-sm font-medium tracking-wide text-forest transition hover:bg-forest hover:text-cream"
             >
               Explore Capabilities
             </Link>
           </div>
         </div>
-        <div className="hidden justify-self-end lg:block">
+        <div className="order-first w-36 lg:order-none lg:w-auto lg:justify-self-end">
           <Image
             src="/images/powerbrands-lockup.png"
             alt="Powerbrands. New York Processing."
             width={756}
             height={674}
             priority
-            className="h-auto w-full max-w-[320px]"
-            style={{ width: "100%", height: "auto", maxWidth: "320px" }}
+            className="h-auto w-full max-w-[9rem] lg:max-w-[320px]"
+            style={{ width: "100%", height: "auto" }}
           />
         </div>
       </div>
