@@ -6,8 +6,8 @@ import { licenseLine, quoteHref } from "@/config/site";
 const supporting = [
   publishedLocationLine(),
   "GMP Certified via Kiwa ASI",
-  "Green Analytics Tested",
-  "Licensed NY Distribution",
+  "ACT Labs & Kaycha Tested",
+  "Licensed NY Processor",
 ];
 
 export function Hero() {
@@ -25,7 +25,7 @@ export function Hero() {
           <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg">
             Pre-rolls, vapes, and flower. Manufactured in Flushing for licensed
             brands, MSOs, dispensaries, and cultivators — from the spec through
-            a licensed distribution handoff.
+            a handoff to our licensed NY distribution partners.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link

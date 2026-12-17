@@ -49,8 +49,8 @@ export function Products() {
         <article className="mt-14 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ProductPhoto
-              src="/images/products/bodega-shorties.webp"
-              alt="Bodega Boyz Shorties infused pre-roll jar"
+              src="/images/products/bodega-shorties-ny.webp"
+              alt="Bodega Boyz Shorties diamond-infused pre-roll jar, New York packaging"
               className="aspect-[4/5]"
             />
             <ProductPhoto
@@ -84,7 +84,7 @@ export function Products() {
             />
             <div className="mt-3 grid grid-cols-2 gap-3">
               <ProductPhoto
-                src="/images/products/bodega-deuces.webp"
+                src="/images/products/bodega-deuces-ny.webp"
                 alt="Bodega Boyz Deuces live resin all-in-one"
                 className="aspect-square"
               />
@@ -111,8 +111,8 @@ export function Products() {
         <article className="mt-16 grid items-center gap-8 border-t border-stone pt-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ProductPhoto
-              src="/images/products/muha-cart.webp"
-              alt="Muha Meds 510 cartridge and box"
+              src="/images/products/muha-cart-ny.webp"
+              alt="Muha Meds distillate 510 cartridge and box"
               className="aspect-[4/5] lg:aspect-[5/4]"
             />
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
@@ -133,8 +133,8 @@ export function Products() {
           <div className="lg:order-2 lg:col-span-7">
             <div className="grid grid-cols-2 gap-3">
               <ProductPhoto
-                src="/images/products/muha-flower.webp"
-                alt="Muha Meds packaged flower jar"
+                src="/images/products/sticky-smallz-ny.webp"
+                alt="Sticky Smallz 7g flower smalls"
                 className="aspect-[3/4]"
               />
               <ProductPhoto

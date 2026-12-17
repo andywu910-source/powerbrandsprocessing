@@ -164,7 +164,7 @@ export const steps = [
   {
     index: "03",
     title: "Sample",
-    body: "A pilot is filled to the spec and submitted for a full panel at Green Analytics. Hardware, infusion, and the pack are proved before a production slot opens.",
+    body: "A pilot is filled to the spec and submitted for a full panel at ACT Labs and Kaycha. Hardware, infusion, and the pack are proved before a production slot opens.",
   },
   {
     index: "04",
@@ -174,7 +174,7 @@ export const steps = [
   {
     index: "05",
     title: "Ship",
-    body: "Released goods hand off to licensed New York distribution through Nabis, or follow another licensed transfer already written into the quote.",
+    body: "Released goods hand off to our licensed New York distribution partner, Nabis, or follow another licensed transfer already written into the quote.",
   },
 ] as const;
 
@@ -190,7 +190,7 @@ export const brandLinks = {
   apollo: { name: "Apollo", href: "https://www.smokeapollo.com/" },
   celestial: {
     name: "Celestial",
-    href: "https://www.leafly.com/brands/celestial-cannabis-ny",
+    href: "https://www.celestialcannabisnyc.com/",
   },
   cure: { name: "Cure Injoy", href: "https://cureinjoy.com/" },
   sticky: { name: "Sticky Smallz" },
@@ -250,9 +250,10 @@ export const brands: BrandCard[] = [
   {
     name: "Celestial",
     href: brandLinks.celestial.href,
-    surface: "cream",
+    logo: "/images/brands/celestial-logo.png",
+    surface: "forest",
     formats: "1g pre-rolls and flower.",
-    wordmark: true,
+    wordmark: false,
   },
   {
     name: "Sticky Smallz",
@@ -376,13 +377,13 @@ export const proofPoints = [
   },
   {
     index: "02",
-    title: "Green Analytics",
+    title: "ACT Labs & Kaycha",
     body: "Full-panel testing on the pilot and on the production lot. A lot does not leave on a schedule that outruns its lab release.",
   },
   {
     index: "03",
     title: "NY OCM & Nabis",
-    body: "Packaging and labeling are checked against the approved spec. Released, tagged goods hand off to licensed New York distribution through Nabis.",
+    body: "Packaging and labeling are checked against the approved spec. Released, tagged goods hand off to our licensed New York distribution partner, Nabis.",
   },
 ] as const;
 
@@ -449,11 +450,11 @@ export const faqs = [
   },
   {
     q: "Who tests the product?",
-    a: "Finished lots are full-panel tested with Green Analytics. The pilot sample is tested before the production run is released. Certificates of analysis travel with the lot. They are not hosted or searched on this site.",
+    a: "Finished lots are full-panel tested by ACT Labs and Kaycha. The pilot sample is tested before the production run is released. Certificates of analysis travel with the lot. They are not hosted or searched on this site.",
   },
   {
     q: "How does distribution work?",
-    a: "Released goods can move through licensed New York distribution with Nabis. The quote confirms whether the run hands off to Nabis or follows another licensed transfer the partner already has in place.",
+    a: "Powerbrands is a licensed NY processor, not a distributor. Released goods hand off to our licensed New York distribution partner, Nabis. The quote confirms whether the run hands off to Nabis or follows another licensed transfer the partner already has in place.",
   },
   {
     q: "Can we start with a pilot?",
