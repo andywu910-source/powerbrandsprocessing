@@ -210,6 +210,16 @@ export type BrandCard = {
 
 export const brands: BrandCard[] = [
   {
+    name: "Static",
+    handle: "@static.newyork",
+    href: brandLinks.static.href,
+    surface: "photo",
+    photo: "/images/brands/static-logo.png",
+    formats:
+      "Infused pre-rolls. Kief, bubble hash, and triple-infused, built for the New York market.",
+    wordmark: false,
+  },
+  {
     name: "Muha Meds",
     handle: "@muhameds",
     href: brandLinks.muha.href,
@@ -226,16 +236,6 @@ export const brands: BrandCard[] = [
     surface: "cream",
     formats:
       "Infused pre-rolls — Shorties, Chopped Cheese, Loosies — plus Deuces 1g and 2g live resin AIO, and flower.",
-    wordmark: false,
-  },
-  {
-    name: "Static",
-    handle: "@static.newyork",
-    href: brandLinks.static.href,
-    surface: "photo",
-    photo: "/images/brands/static-logo.png",
-    formats:
-      "Infused pre-rolls. Kief, bubble hash, and triple-infused, built for the New York market.",
     wordmark: false,
   },
   {
