@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" width="480" height="96" role="img" aria-label="Muha Meds">
+  <title>Muha Meds</title>
+  <style>
+    .wm { font-family: "Syne", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 0.12em; }
+  </style>
+  <rect width="480" height="96" fill="transparent"/>
+  <text x="240" y="62" text-anchor="middle" class="wm">
+    <tspan fill="#c5b36f">M</tspan><tspan fill="#ffffff">UHA MEDS</tspan>
+  </text>
+</svg>

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --color-cream: #f6f4ee;
+  --color-cream-deep: #ebe6dc;
+  --color-paper: #fbfaf6;
+  --color-forest: #0b3b2e;
+  --color-forest-deep: #07261d;
+  --color-ink: #17241e;
+  --color-muted: #3e4a43;
+  --color-gold: #c8a24a;
+  --color-gold-ink: #7a5e24;
+  --color-stone: #ddd6c8;
+  --color-line: #e4ded2;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #0b3b2e;
+  color: #f6f4ee;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 5.75rem;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-stone);
+  background: transparent;
+  color: var(--color-ink);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.field::placeholder {
+  color: #8a8478;
+}
+
+.field:focus {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #0b3b2e 50%),
+    linear-gradient(135deg, #0b3b2e 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 55%,
+    calc(100% - 12px) 55%;
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.2rem;
+}
+
+textarea.field {
+  min-height: 8.5rem;
+  resize: vertical;
+}
