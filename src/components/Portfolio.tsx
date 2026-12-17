@@ -9,11 +9,11 @@ export function Portfolio() {
     <section id="portfolio" className="bg-cream">
       <div className="mx-auto max-w-[1120px] px-5 py-20 lg:py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-          03 — Portfolio
+          Portfolio
         </p>
-        <h2 className="mt-4 max-w-[18ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
+        <h1 className="mt-4 max-w-[18ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
           Processed in New York for these brands.
-        </h2>
+        </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
           Powerbrands manufactures in New York for these labels — pre-rolls,
           vapes, and flower — and for the brand that comes next.

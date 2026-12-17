@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="bg-forest text-cream">
       <div className="mx-auto grid max-w-[1120px] gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <div>
-          <div className="flex items-center gap-4">
+          <Link href="/" className="flex items-center gap-4">
             <Image
               src="/images/powerbrands-mark-on-dark.png"
               alt=""
@@ -22,7 +22,7 @@ export function Footer() {
                 NEW YORK · PROCESSING
               </p>
             </div>
-          </div>
+          </Link>
           <p className="mt-6 text-sm leading-6 text-cream/80">
             {site.legalName} dba {site.dba}
           </p>

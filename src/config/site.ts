@@ -59,13 +59,16 @@ export function locationLine(): string {
   return site.location.cityLine;
 }
 
+export const distributors = {
+  nabis: { name: "Nabis", href: "https://www.nabis.com/" },
+  emcann: { name: "EMCANN", href: "https://emcanndist.com/" },
+} as const;
+
 export const nav = [
-  { href: "/#capabilities", label: "Capabilities" },
-  { href: "/#process", label: "Process" },
-  { href: "/#portfolio", label: "Portfolio" },
-  { href: "/#products", label: "Products" },
-  { href: "/#quality", label: "Quality" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/capabilities", label: "Capabilities" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/process", label: "Process" },
+  { href: "/faq", label: "FAQ" },
 ] as const;
 
-export const quoteHref = "/#quote";
+export const quoteHref = "/quote";

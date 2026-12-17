@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Newsreader, Outfit } from "next/font/google";
 import { AgeGate } from "@/components/AgeGate";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { publishedStreet } from "@/config/address.server";
 import { licenseLine, site } from "@/config/site";
 import "./globals.css";
@@ -84,7 +86,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <AgeGate>{children}</AgeGate>
+        <AgeGate>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-forest focus:px-3 focus:py-2 focus:text-cream"
+          >
+            Skip to content
+          </a>
+          <Header />
+          {children}
+          <Footer />
+        </AgeGate>
       </body>
     </html>
   );

@@ -6,7 +6,7 @@ export function Pathways() {
     <section id="partners" className="bg-cream">
       <div className="mx-auto max-w-[1120px] px-5 py-20 lg:py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-          06 — Who we work with
+          Who we work with
         </p>
         <h2 className="mt-4 max-w-[16ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
           Three ways into a run.
@@ -29,7 +29,7 @@ export function Pathways() {
                 ))}
               </ul>
               <Link
-                href={`/?partner=${partner.id as PartnerId}#quote`}
+                href={`/quote?partner=${partner.id as PartnerId}#quote`}
                 className="mt-8 inline-flex text-sm text-forest underline decoration-gold underline-offset-4"
               >
                 {partner.cta}

@@ -1,21 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { InlineText } from "@/components/InlineText";
 import { faqs } from "@/config/content";
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-line bg-cream">
+    <section className="bg-cream">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-20 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:py-24">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-            08 — FAQ
+            FAQ
           </p>
-          <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
+          <h1 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
             Before you send the spec.
-          </h2>
+          </h1>
         </div>
         <div className="border-t border-stone">
           {faqs.map((item, index) => {
@@ -36,7 +37,12 @@ export function FAQ() {
                   </button>
                 </h3>
                 {expanded ? (
-                  <p className="max-w-2xl pb-5 text-sm leading-7 text-muted">{item.a}</p>
+                  <p className="max-w-2xl pb-5 text-sm leading-7 text-muted">
+                    <InlineText
+                      parts={item.a}
+                      linkClassName="text-forest underline decoration-gold underline-offset-4"
+                    />
+                  </p>
                 ) : null}
               </div>
             );
