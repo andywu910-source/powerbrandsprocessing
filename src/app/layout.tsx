@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { IBM_Plex_Mono, Newsreader, Outfit } from "next/font/google";
 import { AgeGate } from "@/components/AgeGate";
 import { Footer } from "@/components/Footer";
@@ -82,6 +83,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${newsreader.variable} ${outfit.variable} ${plex.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-cream text-ink">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-549N6H1TVK"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-549N6H1TVK');`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
