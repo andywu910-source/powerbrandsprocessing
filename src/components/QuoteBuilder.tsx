@@ -7,7 +7,6 @@ import {
   categories,
   fileAccept,
   hardwareStates,
-  maxFileBytes,
   maxFiles,
   models,
   partners,
@@ -27,12 +26,36 @@ type FormState = {
   company: string;
   email: string;
   phone: string;
+  artworkLink: string;
   notes: string;
 };
 
 type FileItem = { id: string; file: File };
 
 type Errors = Partial<Record<keyof FormState | "files" | "partner", string>>;
+
+type Status = "idle" | "submitting" | "sent" | "error";
+
+type SummaryRow = [label: string, value: string];
+
+/**
+ * FormSubmit endpoint for andy@powerbrandsny.com. The random string is the
+ * public alias FormSubmit issued for that address (not a secret), so the inbox
+ * address is not exposed to scrapers in the page source.
+ * The plain (non-/ajax/) endpoint is used on purpose: the /ajax/ endpoint
+ * accepts the request but silently drops file attachments.
+ */
+const FORM_ENDPOINT = "https://formsubmit.co/af3580968efec29d4fdfbdbad881c54a";
+
+/** FormSubmit accepts attachments whose combined size is at most 10 MB. */
+const maxTotalFileBytes = 10 * 1024 * 1024;
+const submitTimeoutMs = 150_000;
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 
 const emptyForm: FormState = {
   categories: [],
@@ -44,6 +67,7 @@ const emptyForm: FormState = {
   company: "",
   email: "",
   phone: "",
+  artworkLink: "",
   notes: "",
 };
 
@@ -66,6 +90,28 @@ function partnerLabel(id: string) {
   return partners.find((partner) => partner.id === id)?.short ?? id;
 }
 
+function modelLabel(id: string) {
+  return models.find((model) => model.id === id)?.label ?? id;
+}
+
+function newReference() {
+  const stamp = Date.now().toString(36).slice(-6).toUpperCase();
+  return `PB-${stamp}`;
+}
+
+function dielineSummary(files: FileItem[], link: string) {
+  const parts: string[] = [];
+  if (files.length) {
+    parts.push(
+      `Attached: ${files
+        .map((item) => `${item.file.name} (${formatBytes(item.file.size)})`)
+        .join(", ")}`,
+    );
+  }
+  if (link.trim()) parts.push(`Link: ${link.trim()}`);
+  return parts.length ? parts.join(" · ") : "None provided";
+}
+
 export function QuoteBuilder() {
   const params = useSearchParams();
   const initialPartner = params.get("partner") ?? "";
@@ -78,34 +124,43 @@ export function QuoteBuilder() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [dragOver, setDragOver] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
   const [reference, setReference] = useState<string | null>(null);
-  const [lockedPartner, setLockedPartner] = useState<string | null>(null);
+  const [sentSummary, setSentSummary] = useState<SummaryRow[]>([]);
   const [copied, setCopied] = useState(false);
-  const confirmed = reference !== null && lockedPartner === partner;
+  const submitting = status === "submitting";
+
+  const totalFileBytes = files.reduce((sum, item) => sum + item.file.size, 0);
+
+  const summaryRows = useMemo<SummaryRow[]>(
+    () => [
+      ["Reference ID", reference ?? "—"],
+      ["Partner type", partnerLabel(partner)],
+      ["Company", form.company],
+      ["Contact name", form.name],
+      ["Email", form.email],
+      ["Phone", form.phone || "—"],
+      ["Formats / categories", form.categories.join(", ")],
+      ["Engagement model", modelLabel(form.model)],
+      ["Estimated volume", form.volume],
+      ["Target timeline", form.timeline],
+      ["Hardware / packaging", form.hardware],
+      ["Dielines", dielineSummary(files, form.artworkLink)],
+    ],
+    [files, form, partner, reference],
+  );
 
   const briefText = useMemo(() => {
-    if (!reference) return "";
     const lines = [
-      `Powerbrands run brief ${reference}`,
-      `Partner: ${partnerLabel(partner)}`,
-      `Company: ${form.company}`,
-      `Contact: ${form.name}`,
-      `Email: ${form.email}`,
-      form.phone ? `Phone: ${form.phone}` : "",
-      `Formats: ${form.categories.join(", ")}`,
-      `Model: ${models.find((model) => model.id === form.model)?.label ?? form.model}`,
-      `Volume: ${form.volume}`,
-      `Target timeline: ${form.timeline}`,
-      `Hardware / packaging: ${form.hardware}`,
-      files.length
-        ? `Dielines: ${files.map((item) => item.file.name).join(", ")}`
-        : "Dielines: none attached in this browser",
-      form.notes ? `Notes: ${form.notes}` : "",
-      "",
-      `Prepared for ${site.email}. This brief was assembled in the browser and is not filed until it is sent.`,
+      `Powerbrands quote request${reference ? ` ${reference}` : ""}`,
+      ...summaryRows
+        .filter(([label]) => label !== "Reference ID" || reference)
+        .map(([label, value]) => `${label}: ${value}`),
+      form.notes ? `Project notes: ${form.notes}` : "",
     ];
     return lines.filter(Boolean).join("\n");
-  }, [files, form, partner, reference]);
+  }, [form.notes, reference, summaryRows]);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -128,15 +183,12 @@ export function QuoteBuilder() {
   function addFiles(list: FileList | File[]) {
     const incoming = Array.from(list);
     const next = [...files];
+    let total = next.reduce((sum, item) => sum + item.file.size, 0);
     let message = "";
     for (const file of incoming) {
       const ext = extensionOf(file.name);
       if (!acceptExtensions.includes(ext as (typeof acceptExtensions)[number])) {
         message = "Use PDF, AI, EPS, PNG, or ZIP files.";
-        continue;
-      }
-      if (file.size > maxFileBytes) {
-        message = `${file.name} is over 15 MB.`;
         continue;
       }
       if (next.length >= maxFiles) {
@@ -146,7 +198,12 @@ export function QuoteBuilder() {
       if (next.some((item) => item.file.name === file.name && item.file.size === file.size)) {
         continue;
       }
+      if (total + file.size > maxTotalFileBytes) {
+        message = `${file.name} would put attachments over 10 MB total. Remove a file, or share a link below instead.`;
+        continue;
+      }
       next.push({ id: `${file.name}-${file.size}-${file.lastModified}`, file });
+      total += file.size;
     }
     setFiles(next);
     setErrors((current) => ({ ...current, files: message || undefined }));
@@ -165,11 +222,58 @@ export function QuoteBuilder() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = "Add a valid email.";
     }
+    const link = form.artworkLink.trim();
+    if (link && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(link)) {
+      next.artworkLink = "Add a full link, like https://drive.google.com/…";
+    }
+    if (totalFileBytes > maxTotalFileBytes) {
+      next.files = "Attachments must total 10 MB or less.";
+    }
     return next;
   }
 
-  function onSubmit(event: React.FormEvent) {
+  function buildPayload(ref: string) {
+    const data = new FormData();
+    const email = form.email.trim();
+    const company = form.company.trim();
+    data.append("_subject", `Powerbrands Quote Request — ${company} (${ref})`);
+    data.append("_replyto", email);
+    data.append("_template", "table");
+    data.append("_captcha", "false");
+    data.append("_honey", honeypot);
+    data.append("Reference ID", ref);
+    data.append("Partner type", partnerLabel(partner));
+    data.append("Company", company);
+    data.append("Contact name", form.name.trim());
+    data.append("Email", email);
+    data.append("Phone", form.phone.trim() || "—");
+    data.append("Formats / categories", form.categories.join(", "));
+    data.append("Engagement model", modelLabel(form.model));
+    data.append("Estimated volume", form.volume);
+    data.append("Target timeline", form.timeline);
+    data.append("Hardware / packaging status", form.hardware);
+    data.append(
+      "Dielines",
+      files.length
+        ? `${files.length} file${files.length === 1 ? "" : "s"} attached: ${files
+            .map((item) => item.file.name)
+            .join(", ")}`
+        : "No files attached",
+    );
+    data.append("Artwork / dielines link", form.artworkLink.trim() || "—");
+    data.append("Project notes", form.notes.trim() || "—");
+    data.append("Submitted from", "https://powerbrandsprocessing.com/quote/");
+    // FormSubmit keeps only the last file when several share one field name,
+    // so each file goes under its own field name.
+    files.forEach((item, index) => {
+      data.append(index === 0 ? "attachment" : `attachment_${index + 1}`, item.file, item.file.name);
+    });
+    return data;
+  }
+
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
+    if (submitting) return;
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) {
@@ -177,11 +281,58 @@ export function QuoteBuilder() {
       document.getElementById(`${baseId}-${first}`)?.focus();
       return;
     }
-    const stamp = Date.now().toString(36).slice(-6).toUpperCase();
-    setReference(`PB-${stamp}`);
-    setLockedPartner(partner);
+    const ref = newReference();
+    setReference(ref);
+    setStatus("submitting");
     setCopied(false);
-    document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" });
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), submitTimeoutMs);
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json, text/html" },
+        body: buildPayload(ref),
+        signal: controller.signal,
+      });
+      const text = await response.text();
+      const delivered =
+        response.ok &&
+        (/submitted successfully/i.test(text) || /"success"\s*:\s*"?true"?/i.test(text));
+      if (!delivered) throw new Error(`Form endpoint responded ${response.status}`);
+
+      setSentSummary([
+        ["Reference ID", ref],
+        ["Partner type", partnerLabel(partner)],
+        ["Company", form.company.trim()],
+        ["Contact name", form.name.trim()],
+        ["Email", form.email.trim()],
+        ["Phone", form.phone.trim() || "—"],
+        ["Formats / categories", form.categories.join(", ")],
+        ["Engagement model", modelLabel(form.model)],
+        ["Estimated volume", form.volume],
+        ["Target timeline", form.timeline],
+        ["Hardware / packaging", form.hardware],
+        ["Dielines", dielineSummary(files, form.artworkLink)],
+      ]);
+      setStatus("sent");
+      try {
+        window.gtag?.("event", "quote_submitted", {
+          partner_type: partner,
+          model: form.model,
+        });
+      } catch {
+        // Analytics must never block the confirmation.
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      window.clearTimeout(timer);
+      window.setTimeout(
+        () => document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" }),
+        0,
+      );
+    }
   }
 
   async function copyBrief() {
@@ -193,8 +344,20 @@ export function QuoteBuilder() {
     }
   }
 
+  function startAnother() {
+    setForm(emptyForm);
+    setFiles([]);
+    setErrors({});
+    setReference(null);
+    setSentSummary([]);
+    setStatus("idle");
+    setCopied(false);
+    setHoneypot("");
+    document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
-    `Run brief ${reference ?? ""} — ${form.company}`,
+    `Powerbrands Quote Request — ${form.company}${reference ? ` (${reference})` : ""}`,
   )}&body=${encodeURIComponent(briefText)}`;
 
   return (
@@ -210,7 +373,7 @@ export function QuoteBuilder() {
           <div className="max-w-md">
             <p className="text-sm leading-6 text-muted">
               Tell us the partner, the formats, and what you already have in hand.
-              The brief stays in this browser until you email it.
+              Submit the form and your quote request goes straight to our team.
             </p>
             <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-forest">
               <a
@@ -227,79 +390,103 @@ export function QuoteBuilder() {
           </div>
         </div>
 
-        {confirmed && reference ? (
-          <div className="mt-12 border border-forest bg-paper p-6 sm:p-8">
+        {status === "sent" && reference ? (
+          <div className="mt-12 border border-forest bg-paper p-6 sm:p-8" role="status">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
-              Brief prepared · {reference}
+              Quote request sent · {reference}
             </p>
-            <h3 className="mt-3 font-serif text-4xl text-forest">Your run brief is ready.</h3>
+            <h3 className="mt-3 font-serif text-4xl text-forest">Quote request sent.</h3>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-              Held in this browser. Email it to {site.email}, or copy it into the
-              thread you already have open. Nothing has been filed on a server.
+              Thank you. Your request was delivered to {site.email}. We&apos;ll reply to{" "}
+              {form.email.trim()} with next steps. Keep reference {reference} for your records;
+              you can reply to our email with artwork or dielines at any time.
             </p>
             <dl className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2">
-              {[
-                ["Partner", partnerLabel(partner)],
-                ["Company", form.company],
-                ["Contact", `${form.name} · ${form.email}`],
-                ["Phone", form.phone || "—"],
-                ["Formats", form.categories.join(", ")],
-                ["Model", models.find((model) => model.id === form.model)?.label ?? ""],
-                ["Volume", form.volume],
-                ["Timeline", form.timeline],
-                ["Hardware / packaging", form.hardware],
-                [
-                  "Dielines",
-                  files.length ? files.map((item) => item.file.name).join(", ") : "None attached",
-                ],
-              ].map(([label, value]) => (
+              {sentSummary.map(([label, value]) => (
                 <div key={label} className="bg-paper px-4 py-3">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-ink">
                     {label}
                   </dt>
-                  <dd className="mt-1 text-sm leading-6 text-ink">{value}</dd>
+                  <dd className="mt-1 break-words text-sm leading-6 text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
             {form.notes ? (
               <div className="mt-4 border border-line px-4 py-3">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-ink">
-                  Notes
+                  Project notes
                 </p>
                 <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-ink">{form.notes}</p>
               </div>
             ) : null}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={mailto}
+              <button
+                type="button"
+                onClick={startAnother}
                 className="inline-flex items-center justify-center bg-forest px-5 py-3 text-sm font-medium text-cream"
               >
-                Email this brief
-              </a>
+                Submit another quote
+              </button>
               <button
                 type="button"
                 onClick={copyBrief}
                 className="inline-flex items-center justify-center border border-forest px-5 py-3 text-sm font-medium text-forest"
               >
-                {copied ? "Copied" : "Copy brief"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setReference(null)}
-                className="inline-flex items-center justify-center px-5 py-3 text-sm text-muted"
-              >
-                Revise brief
+                {copied ? "Copied" : "Copy summary"}
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate className="mt-12 border border-stone bg-paper">
+          <form onSubmit={onSubmit} noValidate className="relative mt-12 border border-stone bg-paper">
+            {status === "error" ? (
+              <div role="alert" className="border-b border-forest bg-cream px-5 py-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
+                  Not sent{reference ? ` · ${reference}` : ""}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-forest">
+                  We couldn&apos;t send your quote request just now. Your answers are still here, so
+                  you can try again, or send the same brief to us directly so nothing is lost.
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={mailto}
+                    className="inline-flex items-center justify-center bg-forest px-5 py-3 text-sm font-medium text-cream"
+                  >
+                    Email {site.email} directly
+                  </a>
+                  <button
+                    type="button"
+                    onClick={copyBrief}
+                    className="inline-flex items-center justify-center border border-forest px-5 py-3 text-sm font-medium text-forest"
+                  >
+                    {copied ? "Copied" : "Copy brief"}
+                  </button>
+                </div>
+              </div>
+            ) : null}
             {Object.keys(errors).length > 0 ? (
               <p role="alert" className="border-b border-stone px-5 py-3 text-sm text-forest">
-                Complete the fields marked below. The brief is not sent until those are filled.
+                Complete the fields marked below. The quote request is not sent until those are
+                filled.
               </p>
             ) : null}
 
+            {/* Honeypot: hidden from people, filled only by bots. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <label>
+                Leave this field empty
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                />
+              </label>
+            </div>
+
+            <fieldset disabled={submitting} className="contents">
             <fieldset className="border-b border-line px-5 py-6">
               <legend id={`${baseId}-partner`} className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
                 01 · Partner
@@ -447,8 +634,8 @@ export function QuoteBuilder() {
             </div>
 
             <div className="border-b border-line px-5 py-6">
-              <p id={`${baseId}-files`} className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
-                05 · Dieline / spec upload
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
+                05 · Dieline / spec upload <span className="tracking-normal text-muted">(optional)</span>
               </p>
               <label
                 className={`mt-4 flex cursor-pointer flex-col items-center justify-center border border-dashed px-5 py-10 text-center ${dragOver ? "border-forest bg-cream" : "border-stone"}`}
@@ -460,10 +647,11 @@ export function QuoteBuilder() {
                 onDrop={(event) => {
                   event.preventDefault();
                   setDragOver(false);
-                  addFiles(event.dataTransfer.files);
+                  if (!submitting) addFiles(event.dataTransfer.files);
                 }}
               >
                 <input
+                  id={`${baseId}-files`}
                   type="file"
                   className="sr-only"
                   accept={fileAccept}
@@ -475,31 +663,59 @@ export function QuoteBuilder() {
                 />
                 <span className="text-sm text-forest">Drop files here, or click to browse.</span>
                 <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                  PDF, AI, EPS, PNG, ZIP · 15 MB each
+                  PDF, AI, EPS, PNG, ZIP · 10 MB total
                 </span>
               </label>
               {errors.files ? <p className="mt-2 text-sm text-forest">{errors.files}</p> : null}
               {files.length > 0 ? (
-                <ul className="mt-4 divide-y divide-line border border-line">
-                  {files.map((item) => (
-                    <li key={item.id} className="flex items-center justify-between gap-4 px-3 py-2 text-sm">
-                      <span className="min-w-0 truncate">
-                        {item.file.name}
-                        <span className="ml-2 font-mono text-[11px] text-muted">
-                          {formatBytes(item.file.size)}
+                <>
+                  <ul className="mt-4 divide-y divide-line border border-line">
+                    {files.map((item) => (
+                      <li key={item.id} className="flex items-center justify-between gap-4 px-3 py-2 text-sm">
+                        <span className="min-w-0 truncate">
+                          {item.file.name}
+                          <span className="ml-2 font-mono text-[11px] text-muted">
+                            {formatBytes(item.file.size)}
+                          </span>
                         </span>
-                      </span>
-                      <button
-                        type="button"
-                        className="shrink-0 text-sm text-forest underline decoration-gold underline-offset-4"
-                        onClick={() => setFiles((current) => current.filter((file) => file.id !== item.id))}
-                      >
-                        Remove
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                        <button
+                          type="button"
+                          className="shrink-0 text-sm text-forest underline decoration-gold underline-offset-4"
+                          onClick={() => {
+                            setFiles((current) => current.filter((file) => file.id !== item.id));
+                            setErrors((current) => ({ ...current, files: undefined }));
+                          }}
+                        >
+                          Remove
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                    {files.length} file{files.length === 1 ? "" : "s"} · {formatBytes(totalFileBytes)} of 10 MB
+                  </p>
+                </>
               ) : null}
+              <label className="mt-5 block" htmlFor={`${baseId}-artworkLink`}>
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
+                  Artwork / dielines link <span className="tracking-normal text-muted">(optional)</span>
+                </span>
+                <input
+                  id={`${baseId}-artworkLink`}
+                  type="url"
+                  inputMode="url"
+                  className="field mt-3"
+                  placeholder="Google Drive, Dropbox, Figma, WeTransfer…"
+                  value={form.artworkLink}
+                  onChange={(event) => update("artworkLink", event.target.value)}
+                />
+                {errors.artworkLink ? (
+                  <span className="mt-2 block text-sm text-forest">{errors.artworkLink}</span>
+                ) : null}
+                <span className="mt-2 block text-sm leading-6 text-muted">
+                  Larger files? Share a link, or email them to {site.email} and mention your reference ID.
+                </span>
+              </label>
             </div>
 
             <div className="grid gap-5 px-5 py-6 sm:grid-cols-2">
@@ -571,17 +787,25 @@ export function QuoteBuilder() {
                 />
               </label>
             </div>
+            </fieldset>
 
             <div className="flex flex-col gap-4 border-t border-line px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-md text-sm leading-6 text-muted">
-                Submitting prepares the brief here. Use the email button on the next
-                screen to send it to {site.email}.
+                {submitting
+                  ? "Sending your quote request. This can take up to a minute, so please keep this page open."
+                  : `Submitting sends your quote request directly to ${site.email}.`}
               </p>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center bg-forest px-6 py-3.5 text-sm font-medium tracking-wide text-cream hover:bg-forest-deep"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="inline-flex items-center justify-center bg-forest px-6 py-3.5 text-sm font-medium tracking-wide text-cream hover:bg-forest-deep disabled:cursor-wait disabled:opacity-60"
               >
-                Prepare run brief
+                {submitting
+                  ? "Sending…"
+                  : status === "error"
+                    ? "Try sending again"
+                    : "Submit quote request"}
               </button>
             </div>
           </form>

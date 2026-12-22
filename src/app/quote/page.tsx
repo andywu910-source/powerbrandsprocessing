@@ -6,7 +6,7 @@ import { QuoteBuilder } from "@/components/QuoteBuilder";
 export const metadata: Metadata = {
   title: "Request a Quote",
   description:
-    "Request a white-label or co-packing quote from Powerbrands. Write andy@powerbrandsny.com or send a run brief from Flushing, Queens, NY.",
+    "Request a white-label or co-packing quote from Powerbrands. Submit a quote request directly on the site, or write andy@powerbrandsny.com, from Flushing, Queens, NY.",
 };
 
 export default function QuotePage() {
