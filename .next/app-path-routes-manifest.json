@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/capabilities/page": "/capabilities",
+  "/faq/page": "/faq",
+  "/icon.png/route": "/icon.png",
+  "/page": "/",
+  "/portfolio/page": "/portfolio",
+  "/process/page": "/process",
+  "/quote/page": "/quote"
+}

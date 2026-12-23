@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/app/icon.png.mjs%20%28structured%20image%20object%29"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 512, height: 512 }\n"],"names":["src","width","height"],"mappings":"MACe,CAAEA,IADjB,AACiBA,EADjB,CAAA,CAAA,OACiBA,OAAG,CAAEC,MAAO,IAAKC,OAAQ,GAAI"}},
+    {"offset": {"line": 0, "column": 112}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 136}, "map": {"version":3,"sources":["../../../../src/components/CtaBand.tsx"],"sourcesContent":["import Link from \"next/link\";\nimport { quoteHref } from \"@/config/site\";\n\nexport function CtaBand({\n  title = \"Ready for a New York run.\",\n  body = \"Formats, minimums, and a timeline — priced in one brief.\",\n}: {\n  title?: string;\n  body?: string;\n}) {\n  return (\n    <section className=\"border-t border-line bg-cream\">\n      <div className=\"mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-8 px-5 py-16 sm:flex-row sm:items-end lg:py-20\">\n        <div>\n          <h2 className=\"max-w-[16ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl\">\n            {title}\n          </h2>\n          <p className=\"mt-4 max-w-md text-sm leading-6 text-muted\">{body}</p>\n        </div>\n        <Link\n          href={quoteHref}\n          className=\"inline-flex items-center justify-center bg-forest px-5 py-3.5 text-sm font-medium tracking-wide text-cream transition hover:bg-forest-deep\"\n        >\n          Request a Quote\n        </Link>\n      </div>\n    </section>\n  );\n}\n"],"names":["CtaBand","title","body","className","href"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,kBAEO,SAASA,AAAQ,OACtBC,EAAQ,2BAA2B,MACnCC,EAAO,0DAA0D,CAIlE,EACC,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,UAAA,CAAQC,UAAU,yCACjB,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIA,UAAU,gIACb,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,WACC,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,kGACXF,IAEH,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEE,UAAU,sDAA8CD,OAE7D,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CACHE,KAAM,EAAA,CAAS,CACfD,UAAU,sJACX,wBAMT"}},
+    {"offset": {"line": 0, "column": 997}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1004}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1148}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1155}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1251}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
