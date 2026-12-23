@@ -39,6 +39,7 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: "Powerbrands NY",
+  verification: { google: "_Go6WTbbBw4MWJFN0iP3Kdd7USBnpjZ96i3MczOF0wk" },
   openGraph: {
     title: "Powerbrands NY — White-Label & Co-Packing",
     description,
