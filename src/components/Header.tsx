@@ -21,7 +21,11 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur-md">
       <div className="h-[3px] bg-gold" />
       <div className="mx-auto flex h-[4.25rem] max-w-[1120px] items-center justify-between gap-4 px-5">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpenPath(null)}>
+        <Link
+          href="/"
+          className="flex min-w-0 items-center gap-2 sm:gap-3"
+          onClick={() => setOpenPath(null)}
+        >
           <Image
             src="/images/powerbrands-mark.png"
             alt=""
@@ -60,7 +64,17 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link
+            href={quoteHref}
+            aria-current={current === quoteHref ? "page" : undefined}
+            aria-label="Request a Quote"
+            className={`inline-flex px-3 py-2 text-[12px] font-medium tracking-wide text-cream transition sm:hidden ${
+              current === quoteHref ? "bg-forest-deep" : "bg-forest hover:bg-forest-deep"
+            }`}
+          >
+            Quote
+          </Link>
           <Link
             href={quoteHref}
             aria-current={current === quoteHref ? "page" : undefined}

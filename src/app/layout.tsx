@@ -48,10 +48,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/powerbrands-lockup.png",
-        alt: "Powerbrands New York Processing",
+        url: "/images/og-powerbrands.png",
+        width: 1200,
+        height: 630,
+        alt: "Powerbrands NY — White-Label & Co-Packing for New York Brands",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Powerbrands NY — White-Label & Co-Packing",
+    description,
+    images: ["/images/og-powerbrands.png"],
   },
 };
 

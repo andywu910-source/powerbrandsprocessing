@@ -15,6 +15,7 @@ import {
   type PartnerId,
 } from "@/config/content";
 import { locationLine, site } from "@/config/site";
+import { QuickInquiry } from "@/components/QuickInquiry";
 
 type FormState = {
   categories: string[];
@@ -37,6 +38,8 @@ type Errors = Partial<Record<keyof FormState | "files" | "partner", string>>;
 type Status = "idle" | "submitting" | "sent" | "error";
 
 type SummaryRow = [label: string, value: string];
+
+type FormMode = "full" | "quick";
 
 /**
  * FormSubmit endpoint for andy@powerbrandsny.com. The random string is the
@@ -130,6 +133,23 @@ export function QuoteBuilder() {
   const [sentSummary, setSentSummary] = useState<SummaryRow[]>([]);
   const [copied, setCopied] = useState(false);
   const submitting = status === "submitting";
+
+  // Form mode: "Full run quote" (default) or "Quick question"; ?mode=quick opens the quick form.
+  const urlMode: FormMode = params.get("mode") === "quick" ? "quick" : "full";
+  const [modeChoice, setModeChoice] = useState<{ source: FormMode; value: FormMode } | null>(null);
+  const mode: FormMode =
+    modeChoice && modeChoice.source === urlMode ? modeChoice.value : urlMode;
+  const [quickBusy, setQuickBusy] = useState(false);
+  const [quickSent, setQuickSent] = useState(false);
+  const [quickKey, setQuickKey] = useState(0);
+
+  function selectMode(next: FormMode, options?: { resetQuick?: boolean }) {
+    setModeChoice({ source: urlMode, value: next });
+    if (options?.resetQuick) {
+      setQuickSent(false);
+      setQuickKey((key) => key + 1);
+    }
+  }
 
   const totalFileBytes = files.reduce((sum, item) => sum + item.file.size, 0);
 
@@ -320,6 +340,7 @@ export function QuoteBuilder() {
         window.gtag?.("event", "quote_submitted", {
           partner_type: partner,
           model: form.model,
+          form_mode: "full",
         });
       } catch {
         // Analytics must never block the confirmation.
@@ -390,8 +411,28 @@ export function QuoteBuilder() {
           </div>
         </div>
 
+        <div className="mt-12">
+        {mode === "quick" ? (
+          <>
+            {quickSent ? null : (
+              <ModeTabs baseId={baseId} mode={mode} onSelect={selectMode} disabled={quickBusy} />
+            )}
+            <QuickInquiry
+              key={quickKey}
+              tabId={`${baseId}-quick-tab`}
+              panelId={`${baseId}-quick-panel`}
+              onSwitchToFull={() => selectMode("full", { resetQuick: true })}
+              onBusyChange={setQuickBusy}
+              onSentChange={setQuickSent}
+            />
+          </>
+        ) : (
+        <>
+        {status === "sent" && reference ? null : (
+          <ModeTabs baseId={baseId} mode={mode} onSelect={selectMode} disabled={submitting} />
+        )}
         {status === "sent" && reference ? (
-          <div className="mt-12 border border-forest bg-paper p-6 sm:p-8" role="status">
+          <div className="border border-forest bg-paper p-6 sm:p-8" role="status">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
               Quote request sent · {reference}
             </p>
@@ -437,7 +478,14 @@ export function QuoteBuilder() {
             </div>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate className="relative mt-12 border border-stone bg-paper">
+          <form
+            id={`${baseId}-full-panel`}
+            role="tabpanel"
+            aria-labelledby={`${baseId}-full-tab`}
+            onSubmit={onSubmit}
+            noValidate
+            className="relative border border-stone bg-paper"
+          >
             {status === "error" ? (
               <div role="alert" className="border-b border-forest bg-cream px-5 py-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-ink">
@@ -810,7 +858,74 @@ export function QuoteBuilder() {
             </div>
           </form>
         )}
+        </>
+        )}
+        </div>
       </div>
     </section>
+  );
+}
+
+function ModeTabs({
+  baseId,
+  mode,
+  onSelect,
+  disabled,
+}: {
+  baseId: string;
+  mode: FormMode;
+  onSelect: (next: FormMode) => void;
+  disabled?: boolean;
+}) {
+  const tabs: { id: FormMode; label: string; hint: string }[] = [
+    { id: "full", label: "Full run quote", hint: "Specs, volumes, and dielines" },
+    { id: "quick", label: "Quick question", hint: "MOQs, pricing, or an intro" },
+  ];
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const next: FormMode = mode === "full" ? "quick" : "full";
+    onSelect(next);
+    document.getElementById(`${baseId}-${next}-tab`)?.focus();
+  }
+
+  return (
+    <div
+      role="tablist"
+      aria-label="How would you like to reach us?"
+      className="grid grid-cols-2 border border-b-0 border-stone bg-cream"
+    >
+      {tabs.map((tab) => {
+        const selected = mode === tab.id;
+        return (
+          <button
+            key={tab.id}
+            id={`${baseId}-${tab.id}-tab`}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            aria-controls={`${baseId}-${tab.id}-panel`}
+            tabIndex={selected ? 0 : -1}
+            disabled={disabled}
+            onClick={() => onSelect(tab.id)}
+            onKeyDown={onKeyDown}
+            className={`relative px-3 py-4 text-left transition disabled:cursor-wait sm:px-5 ${
+              selected
+                ? "bg-paper text-forest"
+                : "text-muted hover:bg-paper/60 hover:text-forest"
+            }`}
+          >
+            {selected ? (
+              <span className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden />
+            ) : null}
+            <span className="block text-sm font-medium sm:text-[15px]">{tab.label}</span>
+            <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.14em] text-gold-ink sm:block">
+              {tab.hint}
+            </span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
