@@ -1,3 +1,0 @@
-module.exports=[21646,a=>{"use strict";let b={src:a.i(25333).default,width:512,height:512};a.s(["default",0,b])},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},25333,a=>{a.v("/_next/static/media/icon.0zfku6u_egl5c.png"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__12fc_7_wckdw_._.js.map
