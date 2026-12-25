@@ -57,7 +57,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Services</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">White-Label &amp; Co-Packing</p>
           <ul className="mt-4 space-y-2 text-sm">
             {formatPageList.map((item) => (
               <li key={item.slug}>
