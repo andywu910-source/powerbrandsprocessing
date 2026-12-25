@@ -5,7 +5,8 @@ import { AgeGate } from "@/components/AgeGate";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { publishedStreet } from "@/config/address.server";
-import { licenseLine, site } from "@/config/site";
+import { seo } from "@/config/seo";
+import { site } from "@/config/site";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -28,20 +29,19 @@ const plex = IBM_Plex_Mono({
   variable: "--font-plex",
 });
 
-const description =
-  "White-label and co-packing in Flushing, Queens. Powerbrands manufactures pre-rolls, vapes, and flower for licensed New York brands, MSOs, dispensaries, and cultivators.";
+const description = seo.home.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Powerbrands NY — White-Label & Co-Packing",
+    default: seo.home.title,
     template: "%s · Powerbrands NY",
   },
   description,
   applicationName: "Powerbrands NY",
   verification: { google: "_Go6WTbbBw4MWJFN0iP3Kdd7USBnpjZ96i3MczOF0wk" },
   openGraph: {
-    title: "Powerbrands NY — White-Label & Co-Packing",
+    title: seo.home.title,
     description,
     url: site.url,
     siteName: "Powerbrands NY",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Powerbrands NY — White-Label & Co-Packing",
+    title: seo.home.title,
     description,
     images: ["/images/og-powerbrands.png"],
   },
@@ -75,15 +75,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   if (street) address.streetAddress = street;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
+    "@id": `${site.url}/#organization`,
     name: site.dba,
     legalName: site.legalName,
-    url: site.url,
+    url: `${site.url}/`,
+    logo: `${site.url}/images/powerbrands-lockup.png`,
+    image: `${site.url}/images/og-powerbrands.png`,
     email: site.email,
     description,
-    identifier: site.license.showNumber ? licenseLine() : undefined,
+    identifier: site.license.showNumber ? site.license.number : undefined,
     address,
     areaServed: "New York",
+    knowsAbout: [
+      "Cannabis white-label manufacturing",
+      "Cannabis co-packing",
+      "Cannabis toll processing",
+      "Infused pre-rolls",
+      "Vape cartridge and AIO filling",
+      "Flower packaging",
+    ],
   };
 
   return (

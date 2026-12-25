@@ -1,4 +1,12 @@
+import Link from "next/link";
 import { capabilities } from "@/config/content";
+import { formatPages } from "@/config/formats";
+
+const cardHeadings: Record<string, string> = {
+  "Pre-Rolls": "Pre-Rolls & Infused Pre-Rolls",
+  Vapes: "Vapes: 510 Cartridges & AIO Vapes",
+  Flower: "Flower Packaging",
+};
 
 export function Capabilities() {
   return (
@@ -8,13 +16,19 @@ export function Capabilities() {
           Capabilities
         </p>
         <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h1 className="max-w-[14ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
-            What the facility runs.
+          <h1 className="max-w-[18ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
+            NY cannabis co-packing: pre-rolls, vapes, and flower.
           </h1>
-          <p className="max-w-md text-sm leading-6 text-muted">
-            Three lines. Each one quoted as a spec: format, infusion or oil,
-            hardware, the QC checkpoints, and what has to clear before release.
-          </p>
+          <div className="max-w-md">
+            <p className="text-sm leading-6 text-muted">
+              Three lines. Each one quoted as a spec: format, infusion or oil,
+              hardware, the QC checkpoints, and what has to clear before release.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              White-label, private-label, and toll processing for licensed New
+              York cannabis brands, MSOs, dispensaries, and cultivators.
+            </p>
+          </div>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {capabilities.map((card) => (
@@ -26,7 +40,9 @@ export function Capabilities() {
                 <p className="font-mono text-[11px] tracking-[0.18em] text-gold-ink">
                   {card.index}
                 </p>
-                <h3 className="mt-2 font-serif text-3xl text-forest">{card.title}</h3>
+                <h3 className="mt-2 font-serif text-3xl text-forest">
+                  {cardHeadings[card.title] ?? card.title}
+                </h3>
                 <p className="mt-3 text-sm leading-6 text-muted">{card.lede}</p>
               </div>
               <dl className="px-5 py-2">
@@ -42,6 +58,17 @@ export function Capabilities() {
                   </div>
                 ))}
               </dl>
+              {formatPages[card.title] ? (
+                <div className="mt-auto border-t border-line px-5 py-4">
+                  <Link
+                    href={formatPages[card.title].href}
+                    className="text-sm text-forest underline decoration-gold underline-offset-4"
+                  >
+                    {formatPages[card.title].linkLabel}
+                    <span aria-hidden> →</span>
+                  </Link>
+                </div>
+              ) : null}
             </article>
           ))}
         </div>

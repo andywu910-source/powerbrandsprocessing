@@ -18,9 +18,9 @@ export function Hero() {
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
             Flushing, Queens · Adult-use processor
           </p>
-          <h1 className="mt-5 max-w-[16ch] font-serif text-[2.7rem] leading-[1.02] tracking-[-0.025em] text-forest sm:text-6xl lg:text-[4.35rem]">
+          <h1 className="mt-5 max-w-[17ch] font-serif text-[2.7rem] leading-[1.02] tracking-[-0.025em] text-forest sm:text-6xl lg:text-[4.35rem]">
             White-label and co-packing{" "}
-            <span className="italic">for New York brands.</span>
+            <span className="italic">for New York cannabis brands.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg">
             Pre-rolls, vapes, and flower. Manufactured in Flushing for licensed

@@ -15,7 +15,7 @@ export function FAQ() {
             FAQ
           </p>
           <h1 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
-            Before you send the spec.
+            NY white-label and co-packing FAQ.
           </h1>
         </div>
         <div className="border-t border-stone">
@@ -28,6 +28,7 @@ export function FAQ() {
                     type="button"
                     className="flex w-full items-center justify-between gap-6 py-5 text-left"
                     aria-expanded={expanded}
+                    aria-controls={`faq-answer-${index}`}
                     onClick={() => setOpen(expanded ? null : index)}
                   >
                     <span className="font-serif text-xl text-forest sm:text-2xl">{item.q}</span>
@@ -36,14 +37,17 @@ export function FAQ() {
                     </span>
                   </button>
                 </h3>
-                {expanded ? (
-                  <p className="max-w-2xl pb-5 text-sm leading-7 text-muted">
-                    <InlineText
-                      parts={item.a}
-                      linkClassName="text-forest underline decoration-gold underline-offset-4"
-                    />
-                  </p>
-                ) : null}
+                {/* Answers stay in the static HTML (hidden when collapsed) so search engines read every answer. */}
+                <p
+                  id={`faq-answer-${index}`}
+                  hidden={!expanded}
+                  className="max-w-2xl pb-5 text-sm leading-7 text-muted"
+                >
+                  <InlineText
+                    parts={item.a}
+                    linkClassName="text-forest underline decoration-gold underline-offset-4"
+                  />
+                </p>
               </div>
             );
           })}

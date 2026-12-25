@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { Portfolio } from "@/components/Portfolio";
 import { Products } from "@/components/Products";
+import { pageMetadata, seo } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description:
-    "New York brands processed by Powerbrands, led by Static, and a gallery of verified New York product photography.",
-};
+export const metadata = pageMetadata(seo.portfolio);
 
 export default function PortfolioPage() {
   return (

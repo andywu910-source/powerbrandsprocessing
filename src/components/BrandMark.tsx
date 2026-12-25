@@ -31,7 +31,7 @@ export function BrandMark({
       <div className="absolute inset-5">
         <Image
           src={src}
-          alt=""
+          alt={`${name} logo`}
           fill
           sizes="240px"
           className="object-contain"

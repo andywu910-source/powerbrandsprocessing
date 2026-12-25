@@ -9,7 +9,7 @@ export function Process() {
           Process
         </p>
         <h1 className="mt-4 max-w-[16ch] font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-          From onboarding to handoff.
+          How a New York cannabis processing run works.
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-cream/75">
           Onboarding, formulation and sourcing, production, ACT Labs and Kaycha

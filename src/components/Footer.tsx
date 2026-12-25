@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { publishedLocationLine } from "@/config/address.server";
+import { formatPageList } from "@/config/formats";
 import { licenseLine, nav, quoteHref, site } from "@/config/site";
 
 export function Footer() {
@@ -37,6 +38,7 @@ export function Footer() {
             {site.email}
           </a>
         </div>
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 lg:gap-8">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Index</p>
           <ul className="mt-4 grid grid-cols-2 gap-y-2 text-sm">
@@ -53,6 +55,19 @@ export function Footer() {
               </Link>
             </li>
           </ul>
+        </div>
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Services</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {formatPageList.map((item) => (
+              <li key={item.slug}>
+                <Link href={item.href} className="text-cream/85 hover:text-cream">
+                  {item.navLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
         </div>
       </div>
       <div className="border-t border-white/15">

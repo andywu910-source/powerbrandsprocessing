@@ -67,9 +67,9 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             />
             {declined ? (
               <div className="mt-8">
-                <h1 id={titleId} className="font-serif text-3xl text-forest">
+                <p id={titleId} className="font-serif text-3xl text-forest">
                   This site is for adults 21 and older.
-                </h1>
+                </p>
                 <p className="mt-4 text-sm leading-6 text-muted">
                   Powerbrands processes cannabis for licensed New York
                   businesses. You can return when you are of age.
@@ -80,12 +80,12 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
                   New York · Adult use
                 </p>
-                <h1
+                <p
                   id={titleId}
                   className="mt-3 font-serif text-4xl leading-tight text-forest"
                 >
                   Confirm you are 21 or older.
-                </h1>
+                </p>
                 <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-muted">
                   This facility serves licensed cannabis businesses. Entry is
                   limited to visitors 21 and over.

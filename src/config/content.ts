@@ -470,6 +470,12 @@ export const faqs: { q: string; a: readonly TextPart[] }[] = [
     ],
   },
   {
+    q: "What formats can you co-pack?",
+    a: [
+      "Pre-rolls and infused pre-rolls, 510 cartridges, 1g and 2g AIO vapes, and packaged flower, smalls, and infused ground. Each format is quoted as a spec: the format, infusion or oil, hardware, packaging, and what has to clear before release.",
+    ],
+  },
+  {
     q: "What are your minimums?",
     a: [
       "Minimums are set on the quote, by format and hardware. A pilot is the usual first step — a short fill, a full panel, then a production slot. Send the volume you have in mind and we will price that run, including where a smaller first order is practical.",
@@ -504,9 +510,21 @@ export const faqs: { q: string; a: readonly TextPart[] }[] = [
     ],
   },
   {
+    q: "Can cultivators send flower or biomass for toll processing?",
+    a: [
+      "Yes. NY cultivators can send flower and biomass for toll processing, finished into pre-rolls, jars, mylar, smalls, and infused ground. The batch record ties the finished goods back to the material you send, and hardware and packaging can be sourced when you want a turnkey run.",
+    ],
+  },
+  {
     q: "Can we start with a pilot?",
     a: [
       "Yes. The sample stage is a short pilot: your spec, a small fill, and a lab panel. It is how packaging, hardware, and infusion are proved before a full run is scheduled.",
+    ],
+  },
+  {
+    q: "Where is the facility?",
+    a: [
+      `Powerbrands is a licensed NY processor in ${locationLine()}.`,
     ],
   },
 ];

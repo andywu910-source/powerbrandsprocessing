@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
 import { Capabilities } from "@/components/Capabilities";
 import { CtaBand } from "@/components/CtaBand";
+import { JsonLd } from "@/components/JsonLd";
+import { capabilitiesServiceLd } from "@/config/schema";
+import { pageMetadata, seo } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "Capabilities",
-  description:
-    "Pre-rolls, 510 cartridges, 1g and 2g AIO vapes, and flower. Packaging and NY OCM compliance from a licensed NY processor in Flushing, Queens.",
-};
+export const metadata = pageMetadata(seo.capabilities);
 
 export default function CapabilitiesPage() {
   return (
     <main id="main">
+      <JsonLd data={capabilitiesServiceLd} />
       <Capabilities />
       <CtaBand
         title="Send the spec."

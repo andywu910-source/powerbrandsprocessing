@@ -28,7 +28,7 @@ export function CapabilityPreview() {
               Capabilities
             </p>
             <h2 className="mt-3 max-w-[14ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
-              What the facility runs.
+              Pre-rolls, vapes, and flower co-packing.
             </h2>
           </div>
           <Link

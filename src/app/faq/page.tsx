@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { FAQ } from "@/components/FAQ";
+import { JsonLd } from "@/components/JsonLd";
+import { faqPageLd } from "@/config/schema";
+import { pageMetadata, seo } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description:
-    "Licensed NY processor questions: minimums, turnaround, ACT Labs and Kaycha testing, and distribution through Nabis and EMCANN.",
-};
+export const metadata = pageMetadata(seo.faq);
 
 export default function FaqPage() {
   return (
     <main id="main">
+      <JsonLd data={faqPageLd()} />
       <FAQ />
       <CtaBand />
     </main>

@@ -14,7 +14,7 @@ import {
   volumes,
   type PartnerId,
 } from "@/config/content";
-import { locationLine, site } from "@/config/site";
+import { site } from "@/config/site";
 import { QuickInquiry } from "@/components/QuickInquiry";
 
 type FormState = {
@@ -382,35 +382,7 @@ export function QuoteBuilder() {
   )}&body=${encodeURIComponent(briefText)}`;
 
   return (
-    <section id="quote" className="bg-cream-deep">
-      <div className="mx-auto max-w-[1120px] px-5 py-20 lg:py-24">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-          Request a quote
-        </p>
-        <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h1 className="max-w-[14ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
-            Request a quote.
-          </h1>
-          <div className="max-w-md">
-            <p className="text-sm leading-6 text-muted">
-              Tell us the partner, the formats, and what you already have in hand.
-              Submit the form and your quote request goes straight to our team.
-            </p>
-            <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-forest">
-              <a
-                href={`mailto:${site.email}`}
-                className="underline decoration-gold underline-offset-4"
-              >
-                {site.email}
-              </a>
-              <span className="mx-3 text-gold" aria-hidden>
-                ·
-              </span>
-              {locationLine()}
-            </p>
-          </div>
-        </div>
-
+    <>
         <div className="mt-12">
         {mode === "quick" ? (
           <>
@@ -861,8 +833,7 @@ export function QuoteBuilder() {
         </>
         )}
         </div>
-      </div>
-    </section>
+    </>
   );
 }
 

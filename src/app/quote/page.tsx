@@ -1,31 +1,24 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Pathways } from "@/components/Pathways";
 import { QuoteBuilder } from "@/components/QuoteBuilder";
+import { QuoteHeader } from "@/components/QuoteHeader";
+import { pageMetadata, seo } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "Request a Quote",
-  description:
-    "Request a white-label or co-packing quote from Powerbrands. Submit a quote request directly on the site, or write andy@powerbrandsny.com, from Flushing, Queens, NY.",
-};
+export const metadata = pageMetadata(seo.quote);
 
 export default function QuotePage() {
   return (
     <main id="main">
-      <Suspense
-        fallback={
-          <div className="bg-cream-deep">
-            <div className="mx-auto max-w-[1120px] px-5 py-24">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-ink">
-                Request a quote
-              </p>
-              <div className="mt-8 h-80 border border-stone bg-paper" />
-            </div>
-          </div>
-        }
-      >
-        <QuoteBuilder />
-      </Suspense>
+      <section id="quote" className="bg-cream-deep">
+        <div className="mx-auto max-w-[1120px] px-5 py-20 lg:py-24">
+          <QuoteHeader />
+          <Suspense
+            fallback={<div className="mt-12 h-80 border border-stone bg-paper" />}
+          >
+            <QuoteBuilder />
+          </Suspense>
+        </div>
+      </section>
       <Pathways />
     </main>
   );

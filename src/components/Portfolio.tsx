@@ -17,7 +17,7 @@ export function Portfolio({
           Portfolio
         </p>
         <Heading className="mt-4 max-w-[18ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
-          Processed in New York for these brands.
+          New York cannabis brands processed by Powerbrands.
         </Heading>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
           Powerbrands manufactures in New York for these labels — pre-rolls,
@@ -35,7 +35,7 @@ export function Portfolio({
                     <div className="relative h-44 bg-[#141414]">
                       <Image
                         src={brand.photo}
-                        alt=""
+                        alt={`${brand.name} logo`}
                         fill
                         sizes="280px"
                         className="object-cover object-center"

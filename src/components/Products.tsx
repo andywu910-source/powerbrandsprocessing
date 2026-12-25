@@ -38,7 +38,7 @@ export function Products() {
           Product gallery
         </p>
         <h2 className="mt-4 max-w-[16ch] font-serif text-4xl leading-[1.05] tracking-tight text-forest sm:text-5xl">
-          Formats from the New York floor.
+          Infused pre-rolls, AIO vapes, cartridges, and flower we produce.
         </h2>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
           A sample of the lines Powerbrands runs for these partners. Product images are the unedited packshots listed on licensed New York dispensary menus, shown here so the format is visible before a spec is written.
